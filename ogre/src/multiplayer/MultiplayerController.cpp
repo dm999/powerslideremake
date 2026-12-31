@@ -19,6 +19,7 @@ MultiplayerController::MultiplayerController(MultiplayerControllerEvents* events
 
 MultiplayerController::~MultiplayerController()
 {
+    mEvents = NULL;//whoever listened may be gone already, and leaving the race would tell them
     clearSession();
     clearLobby();
 }

@@ -494,7 +494,8 @@ void UIMainMenuMulti::load(CustomTrayManager* trayMgr, const GameState& gameStat
             }
 
             std::map<std::string, std::string>::const_iterator i = playersSkins.find(players[q]);
-            playerSkinChanged(players[q], (*i).second);
+            if(i != playersSkins.end())//not there for those who came during the race
+                playerSkinChanged(players[q], (*i).second);
         }
     }
 
